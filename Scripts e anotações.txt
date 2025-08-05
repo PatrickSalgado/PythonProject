@@ -1,0 +1,727 @@
+streamlit = Criação de graficos via api
+
+df_consolidado = df[['Total', 'Quantidade','Vendedor']].groupby('Vendedor').agg(['mean','sum'])
+print(df_consolidado)
+
+---------------------------------------------------------------------------------------
+
+Aula 2
+
+exercicio 3
+raio = float(input("Digite o valor do Raio: "))
+
+v= (4/3)*3.14*(raio**3)
+a= 4*3.14*(raio**2)
+
+print(f"O volume da esfera é {v:.2f} Y \nÁrea da esfera {a:.2f} X")
+
+
+exercicio 4
+name = str(input("Digite o nome: "))
+
+print(name.upper())
+
+print(name.lower())
+
+print(len(name.replace(" ", "")))
+
+print(len(name.split()[0]))
+
+
+exercicio 5
+frase = str(input("Digite sua frase: ").strip().lower())
+
+print(frase.count("a"))
+
+print(frase.find("a"))
+
+print(frase.rfind("a"))
+
+
+exercicio 6
+n = int(input("N: "))
+
+if n %2 == 0:
+    print("Par")
+else:
+    print("Inpar")
+
+---------------------------------------------------------------------------------------
+Aula 3
+
+#COMENTARIOS
+BIBLIOTECAS
+FUNÇÕES
+TRY
+	Seu programa
+EXCEPT
+
+'''
+while True:
+    try:
+        idade = int(input("Idade: "))
+        x = 10/0
+        break
+    except ValueError:
+        print("Só aceitamos numeros")
+    except ZeroDivisionError :
+        print("Não dividimos por 0")
+
+while True:
+    try:
+        num1= float(input("Digite o numero: "))
+        num2= float(input("Digite o numero: "))
+
+        print(num1/num2)
+        break
+    except ValueError:
+        print("Só aceitamos numeros")
+
+    except ZeroDivisionError:
+        print("Não dividimos por 0")
+
+import func
+while True:
+    try:
+        num1 = int(input("Digite a Area: "))
+        num2 = int(input("Digite a Valor: "))
+        break
+    except ValueError:
+        print("Só aceitamos numeros")
+
+
+print("Seu Volume é ",func.area(num1,num2))
+
+print("deseja fazer outro calculo: ")
+
+
+import func
+num = [ ]
+
+for i in range(5):
+    num.append(int(input('N:')))
+
+print("O numero mairo é ",func.qualMaior(num))
+'''
+top10 = (
+    "Jesus Film (1979)",
+    "The Wizard of Oz (1939)",
+    "Gone with the Wind (1939)",
+    "Titanic (1997)",
+    "Avatar (2009)",
+    "Avengers: Endgame (2019)",
+    "Star Wars: Episode IV – A New Hope (1977)",
+    "Avatar: The Way of Water (2022)",
+    "O Rei Leão",
+    "Snow White and the Seven Dwarfs (1937)"
+)
+
+for i in top10[:3]:
+    print(i)
+
+print("-----------------------------------------")
+
+for i in top10[-3:]:
+    print(i)
+
+print("-----------------------------------------")
+
+print(sorted(top10))
+
+print("-----------------------------------------")
+
+print(top10.index("O Rei Leão"))
+
+'''
+extenso = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15)
+
+nomes_por_extenso = (
+    "zero", "um", "dois", "três", "quatro", "cinco",
+    "seis", "sete", "oito", "nove", "dez",
+    "onze", "doze", "treze", "quatorze", "quinze"
+)
+while True:
+    try:
+        n = int(input("N: "))
+        print(f"O número por extenso é {nomes_por_extenso{n}}")
+    except ValueError:
+        print("Só aceitamos números")
+    except IndexError:
+        print("Erro")
+'''
+
+---------------------------------------------------------------------------------------
+Aula 4
+
+
+'''
+
+lista=[]
+
+def impares(x):
+    for i in x:
+        if i % 2 != 0:
+            print(i)
+
+while True:
+
+    try:
+        sair = int(input("CASO QUEIRA SAIR DIGITE 000\nDigite um numero na lista: "))
+        if sair == 000:
+            print("Bye")
+            break
+        else:
+            lista.append(sair)
+            print(lista)
+
+lista = []
+while True:
+    try:
+        n= int(input('N [negativo para parar]: '))
+        if n < 0:
+            break
+        lista.append(n)
+    except ValueError:
+        print("Só aceitamos números!")
+
+print( f"A lista é {lista}")
+'''
+
+nomes = []
+qi=[]
+
+
+relacao = []
+
+while True:
+
+    menu = int(input("1.Cadastrar \n2.Consultar \n0000.Sair \nR: "))
+    if menu == 000:
+        break
+
+    elif menu == 1:
+        nomes.append(input("Digite o Nome: "))
+        qi.append(input("Digite o QI: "))
+        relacao.append(nomes[:])
+        relacao.append(qi[:])
+    elif menu == 2:
+        print(relacao)
+    else:
+        print("Valor invalido")
+
+---------------------------------------------------------------------------------------
+Aula 5
+
+nomes = []
+qi=[]
+
+relacao = []
+def adicionar_nomes():
+    nome = input("Digite o Nome: ")
+    qi_valor = int(input("Digite o QI: "))
+    nomes.append(nome)
+    qi.append(qi_valor)
+    relacao.append(nomes[:])
+    relacao.append(qi[:])
+
+def lista_maior_qi():
+    maior_qi = sorted([1], reverse=True)[:3]
+def lista_menor_qi():
+    menor_qi = sorted([1])[:3]
+
+
+while True:
+
+    menu = int(input("1.Cadastrar \n2.Consultar \n3.Maior QI \n4.Menor QI \n5.Quantidade \n0000.Sair \nR: "))
+    if menu == 000:
+        break
+
+    elif menu == 1:
+        adicionar_nomes()
+
+    elif menu == 2:
+        print(relacao)
+
+    elif menu == 3:
+        maior_qi = sorted([1], reverse=True)[:3]
+
+    elif menu == 4:
+        lista_menor_qi()
+
+    elif menu == 5:
+        print(len(relacao[0]))
+
+    else:
+        print("Valor invalido")
+
+EXERCICIO 30
+livros = {'Titulo':["1984","Dom Casmurro","O Senhor dos Anéis","Cem Anos de Solidão","O Pequeno Príncipe"],
+          'Autor' :["George Orwell","Machado de Assis","J.R.R. Tolkien","Gabriel García Márquez","Antoine de Saint-Exupéry"],
+          'Ano_Lancamento':[1949,1899,1954,1967,1943],
+          'Numeros_Paginas':[328,256,1178,417,96]}
+
+print(livros['Autor'])
+
+---------------------------------------------------------------------------------------
+Aula 6
+
+Estatisticas
+
+Existem dois tipos
+-Categoricas (Qualitativos): ex: nome, endereço, nascimento
+-Metricas (Quantitativos): ex: quant de pessos, peso, altura
+
+Tipos de frequencia
+-Absoluta
+-Relativa
+-Acumulada
+-Rela.Acumulada
+
+No exercicio de tabela de frequencia, trabalhamos com o ETL:
+Extract
+Transform
+Load
+
+alunos = {}
+
+while True:
+    nomes = input("Nome [0000 para sair]: ")
+    if nomes == '0000':
+        break
+        nomes.append(input("Digite o nome: "))
+        mat.append(int(input("Digite a nota Matematica: ")))
+        pt.append(int(input("Digite a nota Portugues: ")))
+        hist.append(int(input("Digite a nota Historia: ")))
+
+    aluno[nomes] = {'mat':mat, 'pt':pt, "hist":hist}
+
+    for nomes, notas in alunos.items():
+        media = sum(notas.values())/len(notas)
+        print(f"A media do aluno {nomes} é {media:.2f}")
+'''
+nota1 = []
+nota1.append(int(input("Digite a primeira nota: ")))
+nota2 = []
+nota2.append(int(input("Digite a Segunda nota: ")))
+nota3 = []
+nota3.append(int(input("Digite a Terceira nota: ")))
+
+print(nota1+nota2+nota3)
+'''
+
+---------------------------------------------------------------------------------------
+Aula 7
+
+import.statiscs
+
+.stdev = Desvio padrão
+.variance = Distancia do desvio padrão, ex:de 100% de uma media 95% é a Desvio padrão, logo sobra -2,5% e +2,5%
+amplitude = max(dados) - min(dados)
+
+
+---------------------------------------------------------------------------------------
+Aula 10
+
+import numpy as np
+import pandas as pd
+
+
+pessoas = {
+    "Nome": [],
+    "Idade": [],
+    "Sexo": [],
+    "Pais": []
+}
+
+while True:
+    try:
+        print("==================================")
+        opcao = input("O que deseja fazer ? \n1.Cadastrar \n2.Consultar \n000.Sair \nR: ")
+
+        if opcao == "000":
+            print("Até logo")
+            break
+
+        elif opcao == "1":
+            print("---------------------------")
+            nome = input("Digite seu nome: ").strip().upper()
+            idade = int(input("Digite sua idade: "))
+            sexo = input("Digite seu sexo (M/F): ")
+            pais = input("Digite seu país de origem: ")
+
+            pessoas["Nome"].append(nome)
+            pessoas["Idade"].append(idade)
+            pessoas["Sexo"].append(sexo)
+            pessoas["Pais"].append(pais)
+
+        elif opcao == "2":
+            print("---------------------------")
+            print(pessoas)
+
+        else:
+            print("---------------------------")
+            print("Opção invalida")
+    except ValueError:
+        print("Digite a idade Corretamente")
+
+df = pd.DataFrame(data=pessoas)
+
+print("==================================")
+while True:
+   opcao2= input("O que deseja fazer ? \n1.Media \n2.Moda \n3.Mediana \n4.Consultar \n000.Sair \nR: ")
+
+   if opcao2 == "1":
+       print("---------------------------")
+       print(f"Media de idade: {df["Idade"].mean()}")
+   elif opcao2 == "2":
+       print("---------------------------")
+       print(f"Moda de idade: {df["Idade"].mode()}")
+   elif opcao2 == "3":
+       print("---------------------------")
+       print(f"Media de idade: {df["Idade"].median()}")
+   elif opcao2 == "4":
+       print("---------------------------")
+       print(df.head())
+
+
+---------------------------------------------------------------------------------------
+
+Aula 11
+
+'''1.Importe a Base Aula 002 - Exemplo.xlsx
+
+2. Encontre a Informação
+	2.1 - Qual país vendeu mais(Total)?
+	2.2 - Qual o melhor vendedor?
+	2.3 - Qual o melhor tipo de loja?
+	2.4 - Qual é o tipo de envio mais usado?
+	2.5 - Qual o público que mais atendemos (Gênero)?
+	2.6 - Quem fez as 3 maiores vendas?
+	2.7 - Adicione uma nova coluna comissão (Total * 5%)
+'''
+
+import pandas as pd
+
+import numpy as np
+
+df = pd.read_excel("C:\\Users\\Aluno\\Gustavo\\Base Aula 002 - Exemplo .xlsx")
+print(df.head())
+print(df.info())
+'''
+#2.1 - Qual país vendeu mais(Total)?
+print(df[['Total', 'País']].groupby('País').sum().sort_values('Total', ascending = False))
+print(df[['Total', 'País']].groupby('País').sum().sort_values('Total', ascending = False).head(1))
+
+print('---------------------------------------------------')
+#2.2 - Qual o melhor vendedor?
+df_consolidado = df[['Total', 'Quantidade','Vendedor']].groupby('Vendedor').agg(['mean','sum'])
+print(df_consolidado)
+
+#2.3 - Qual o melhor tipo de loja?
+df_consolidado = df[['Total', 'Quantidade','Loja']].groupby('Loja').agg(['mean','sum'])
+print(df_consolidado)
+
+#2.4 - Qual é o tipo de envio mais usado?
+print(df['Tipo de Envio'].value_counts())
+df_consolidado = (df[['Tipo de Envio','Peso','Quantidade']].groupby('Tipo de Envio').agg(['mean','sum']).sort_values(('Quantidade','sum'), ascending=False))
+print(df_consolidado)
+
+#2.5 - Qual o público que mais atendemos (Gênero)?
+print(df['Gênero'].value_counts())
+df_consolidado = (df[['Gênero','Total','Quantidade']].groupby('Gênero').agg(['mean','sum']).sort_values(('Total','sum'), ascending=False))
+print(df_consolidado)
+
+#2.6 - Quem fez as 3 maiores vendas?
+print(df[['Vendedor', 'Total']].sort_values('Total', ascending = False).head(10))
+print(df[['Vendedor', 'Quantidade']].sort_values('Quantidade', ascending = False).head(10))
+
+
+#2.7 - Adicione uma nova coluna comissão (Total * 5%)
+
+df['Comissão'] = df['Total'] * 0.05
+print(df['Comissão'])
+
+#2.8
+df.to_excel("Base Aula 002 - Exemplo .xlsx")
+'''
+---------------------------------------------------------------------------------------
+Aula 12
+
+Quando falar do --- POR --- groupyby
+
+CRM - HUBSPOT
+ERP - CONTA AZUL
+
+EX_22
+
+XLSX ----> CSV -----> PICKLE
+
+'''
+1. Importe a Vendas_Incorreto
+2. Trate todos os dados incorretos
+3. Analise estatisticamente o arquivo
+
+# 1. Importe a Vendas_Incorreto
+
+import pandas as pd
+
+import numpy as np
+
+df = pd.read_excel("C:\\Users\\Aluno\\Gustavo\\Gustavo\\Vendas_Incorreto.xlsx")
+print(df.head())
+print(df.info())
+'''
+#2. Trate todos os dados incorretos VER DADOS FALTANTES (eliminação de linhas e colunas vazias)
+
+import pandas as pd
+
+import numpy as np
+
+df = pd.read_excel("C:\\Users\\Aluno\\Gustavo\\Gustavo\\Vendas_Incorreto.xlsx")
+
+df.dropna(inplace=True, how='all') #ou
+df.dropna(inplace=True, how='all', axis = 1)
+
+df_2 = df.dropna(how='all') #ou
+df_2 = df.dropna(how='all', axis = 1)
+
+print(df.info()) #ou
+print(df_2.info())
+
+
+EX_23
+
+import pandas as pd
+
+df = pd.read_csv('Salaries.csv')
+
+#print(df.head())
+print(df.info())
+
+print(f'A media de pagamento base é {df['BasePay'].mean}')
+print(f'O maior valor de montante já pago é{df['OvertimePay'].max()}')
+print(f'A profissão do Josepf é{df['JobTitle'][df['EmployeeName'] == 'JOSEPH DRISCOLL']} ')
+print(f'A pessoa  mais bem paga é\n{df[['EmployeeName','BasePay']][df['TotalPay'] == df['TotalPay'].max()]}')
+print(f'A média de pagamento base por ano é\n{df[['Year','BasePay']].groupby('Year').mean()}')
+print(f'As profissões unicas são{df['JobTitle'].nunique()}')
+
+
+--- SEABORN ---
+
+Livro: Como mentir com estatistica
+
+import matplotlib.pyplot as plt
+
+https://assets.datacamp.com/production/repositories/6069/datasets/a729b8ac6e83dfcefc26bd7be9dca6cd4f4184ed/Data%20Visualization%20Cheatsheet.pdf
+
+---------------------------------------------------------------------------------------
+Aula 12
+
+Power BI 3D muito massa
+
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+import numpy as np
+
+df = pd.read_csv('Titanic-Dataset.csv')
+sns.set_style('whitegrid')
+print(df.head())
+print(df.info())
+
+
+'''
+#1
+sns.jointplot(x='Fare',y='Age', data=df)
+plt.show()
+
+
+#2
+sns.histplot(x='Fare',data=df, bins=30, color='red')
+sns.despine(left=True, top=True)
+plt.savefig('Ex')
+plt.show()
+
+
+#3
+sns.boxplot(x='Pclass',y='Age',data=df)
+plt.show()
+
+#4
+sns.swarmplot(x='Pclass',y='Age',data=df)
+plt.show()
+
+#5
+sns.countplot(x='Sex',data=df,palette='magma')
+plt.show()
+
+#6
+g = sns.FacetGrid(data=df,col='Sex')
+g.map(plt.hist,'Age')
+
+'''
+
+
+FERRAMENTAS
+Canva
+Coreldraw
+Photoshop
+
+INICIO
+capa
+sumario com paginação
+introdução
+
+CORPO
+Titulo
+Grafico
+Explicação
+
+---------------------------------------------------------------------------------------
+Aula 13
+
+preciso fazer um portifolio de uma analise de dados, 
+o tema é vinho, as cores são: 62162f, 96305a, ca678e, e4717a, f5abb0.
+Porém preciso q seja seguido conforme essas analises:
+
+Paletta de cores:
+#f1d1a2 = Areia
+#e3a99c = Rose
+#e68971 = Salmon
+#d66771 = Rose escuro
+#b74f77 = Vinho batida
+#953f79 = Lilas
+#733076 = Roxo
+#552271 = Roxo escuro
+#351b5c = Azul marinho
+
+INICIO
+capa
+sumario com paginação
+introdução
+
+CORPO
+Titulo
+Grafico
+Explicação
+
+#Importei as Bibliotecas
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+from wordcloud import WordCloud
+import matplotlib.colors as mcolors
+
+#Importei o CSV
+df = pd.read_csv('winemag-data-130k-v2.csv')
+
+traducao_paises = {
+    'US': 'Estados Unidos',
+    'France': 'França',
+    'England': 'Inglaterra',
+    'Italy': 'Itália',
+    'Spain': 'Espanha',
+    'Portugal': 'Portugal',
+    'Chile': 'Chile',
+    'Argentina': 'Argentina',
+    'Australia': 'Austrália',
+    'Germany': 'Alemanha',
+    'Austria': 'Áustria',
+    'South Africa': 'África do Sul',
+    'New Zealand': 'Nova Zelândia',
+    'Israel': 'Israel',
+    'Canada': 'Canadá',
+    'Greece': 'Grécia',
+    'Romania': 'Romênia',
+    'Hungary': 'Hungria',
+    'Brazil': 'Brasil',
+    'Turkey': 'Turquia',
+    'Slovenia': 'Eslovênia',
+    # Adicione mais conforme necessário...
+}
+# Substituir os nomes na coluna 'country' usando o dicionário
+df['country'] = df['country'].replace(traducao_paises)
+
+'''
+#(1- Saida de vinhos por Pais[Pode renomear esse titulo se for preciso](Grafico de linhas)(Q1, Q7)
+#Top 10 Países com Mais Vinhos 
+top_countries = df['country'].value_counts().head(10)
+
+plt.figure(figsize=(10, 6))
+sns.barplot(x=top_countries.values, y=top_countries.index, palette="magma")
+plt.ylabel('')
+plt.grid(False)
+plt.tight_layout()
+plt.show()
+
+
+#(2- Média de pontos por país)[Pode renomear esse titulo se for preciso](Q2, Q4, Q5)(Boxsplot vertical)
+mean_points = df.groupby('country')['points'].mean().sort_values(ascending=False).head(10)
+
+plt.figure(figsize=(10, 6))
+ax = sns.barplot(x=mean_points.index, y=mean_points.values, palette="magma")
+plt.xlabel('')
+plt.xticks(rotation=45)
+plt.grid(False)
+
+# Adiciona os valores no topo das colunas
+for i, v in enumerate(mean_points.values):
+    ax.text(i, v + 0.3, f'{v:.1f}', ha='center', va='bottom')
+
+plt.tight_layout()
+plt.show()
+
+
+#(3- Os tipos de vinhos q temos)[Pode renomear esse titulo se for preciso](Grafico de linhas)
+top_varieties = df['variety'].value_counts().head(10)
+
+plt.figure(figsize=(10,6))
+sns.barplot(x=top_varieties.values, y=top_varieties.index, palette="magma")
+#plt.xlabel('Quantidade')
+plt.ylabel('')
+plt.tight_layout()
+plt.show()
+
+'''
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Ideias
+
+#(4- Media de pontos(Grafico de colunas) por preço(Lineplot)Custo beneficio)(Q8, Q13)"Gerar 2 graficos um de colunas e um de lineplot
+
+
+panorama geral dos dados
+
+termos mais frequentes(nuvem de palavras)
+
+colocar as figuras da bibliotacas utilizada
+
+Traduzir os nomes dos paises
+
+correlação entre pontos e preços 
+
+lineplot
+
+colocar as bandeiras nos paises
+
+1- Saida de vinhos por Pais(Grafico de linhas)
+2- Media de pontos por Pais(Boxsplot vertical)
+3- Os tipos de vinhos q temos)(Grafico de linhas(Legal destacar a origem do q mais sai)
+4- Media de pontos(Grafico de colunas) por preço(Lineplot)Custo beneficio
+5- Media do vinho pela variedade(boxsplot vertical)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
